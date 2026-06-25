@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from backend.database import engine
 from backend import models
+from backend.routes import applications
 
 models.Base.metadata.create_all(bind=engine)
 
