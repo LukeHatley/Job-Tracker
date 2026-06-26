@@ -4,16 +4,16 @@ from enum import Enum
 from typing import Optional
 
 class StatusEnum(str, Enum):
-    applied = "Applied"
-    interviewed = "Interviewed"
-    offer = "Offer"
-    rejected = "Rejected"
+    applied = "applied"
+    interviewed = "interviewed"
+    offer = "offer"
+    rejected = "rejected"
 
-class ApplicationCreated(BaseModel):
+class ApplicationCreate(BaseModel):
     company: str
     role: str
-    status: str
-    date_applied: Optional[str] = None
+    status: StatusEnum = StatusEnum.applied
+    date_applied: Optional[date] = None
     notes: Optional[str] = None
     link: Optional[str] = None
 

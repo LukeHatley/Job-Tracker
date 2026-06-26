@@ -4,10 +4,10 @@ from backend.database import Base
 import enum
 
 class StatusEnum(enum.Enum):
-    applied = "Applied"
-    interviewed = "Interviewed"
-    offer = "Offer"
-    rejected = "Rejected"
+    applied = "applied"
+    interviewed = "interviewed"
+    offer = "offer"
+    rejected = "rejected"
 
 class Application(Base):
     __tablename__ = "applications"
