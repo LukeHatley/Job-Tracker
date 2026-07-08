@@ -12,6 +12,21 @@ def get_applications(db: Session = Depends(get_db)):
     applications = db.query(models.Application).all()
     return applications
 
+@router.get("/applications/stats")
+def get_status(db: Session = Depends(get_db)):
+    total = db.query(models.Application).count()
+    applied = db.query(models.Application).filter(models.Application.status == "applied").count()
+    interviewed = db.query(models.Application).filter(models.Application.status == "interviewed").count()
+    offer = db.query(models.Application).filter(models.Application.status == "offer").count()
+    rejected = db.query(models.Application).filter(models.Application.status == "rejected").count()
+    return{
+        "total": total,
+        "applied": applied,
+        "interviewed": interviewed,
+        "offer": offer,
+        "rejected": rejected
+    }
+
 @router.post("/applications", response_model=ApplicationResponse)
 def create_application(application: ApplicationCreate, db: Session = Depends(get_db)):
     db_application = models.Application(**application.model_dump())
