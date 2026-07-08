@@ -20,6 +20,17 @@ def create_application(application: ApplicationCreate, db: Session = Depends(get
     db.refresh(db_application)
     return db_application
 
+@router.put("/applications/{application_id}", response_model=ApplicationResponse)
+def update_application(application_id: int, updated: ApplicationCreate, db: Session = Depends(get_db)):
+    application = db.query(models.Application).filter(models.Application.id == application_id).first()
+    if not application:
+        raise HTTPException(status_code=404, detail="Application not found")
+    for key, value in updated.model_dump().items():
+        setattr(application, key, value)
+    db.commit()
+    db.refresh(application)
+    return application
+
 @router.delete("/applications/{application_id}")
 def delete_application(application_id: int, db: Session = Depends(get_db)):
     application = db.query(models.Application).filter(models.Application.id == application_id).first()
@@ -28,3 +39,4 @@ def delete_application(application_id: int, db: Session = Depends(get_db)):
     db.delete(application)
     db.commit()
     return {"message": "Application deleted"}
+
