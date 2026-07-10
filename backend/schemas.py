@@ -39,3 +39,9 @@ class Token(BaseModel):
     access_token: str
     token_type: str
 
+class ApplicationResponse(ApplicationCreate):
+    id: int
+    user_id: int
+
+    class Config:
+        from_attributes = True
